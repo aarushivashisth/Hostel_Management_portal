@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Warden Complaint Manager | NMIMS Hostel Management</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f6f6fb;
+    }
+
+    header {
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      text-decoration: none;
+      color: black;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: 20px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .marquee-bar {
+      background-color: #aa1e1e;
+      color: white;
+      text-align: center;
+      padding: 5px;
+      font-weight: 600;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #661212;
+      color: white;
+      height: 100vh;
+      padding-top: 20px;
+    }
+
+    .sidebar button {
+      width: 90%;
+      margin: 15px;
+      padding: 15px;
+      background-color: #aa1e1e;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar button:hover {
+      background-color: #cc2b2b;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 30px;
+    }
+
+    .complaint-box {
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 80%;
+      margin: 0 auto;
+    }
+
+    .complaint-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .complaint-item {
+      background-color: #fff7f7;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 5px solid #aa1e1e;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .complaint-text {
+      max-width: 60%;
+    }
+    
+    .student-info {
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    select {
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-left: 20px;
+    }
+
+    .submit-btn {
+      display: block;
+      margin: 25px auto 0;
+      background: linear-gradient(to right, #aa1e1e, #cc2b2b);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    
+    .loading-spinner {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .no-complaints {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="warden_dashboard.html" class="logo">
+    <img src="nmims_logo.png" alt="NMIMS Logo" />
+    NMIMS Hostel Management
+  </a>
+  <nav>
+    <a href="../contactus.html">Contact Us</a>
+    <a href="../about.html">About</a>
+    <a href="../login.html">Profile</a>
+  </nav>
+</header>
+
+<div class="marquee-bar">
+  <marquee>Welcome to NMIMS Hostel Management</marquee>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="location.href='complaints.html'">📋 Complaints</button>
+    <button onclick="location.href='nightout.html'">🌙 Night Out Approval</button>
+  </div>
+
+  <div class="main-content">
+    <div class="complaint-box">
+      <h2>Manage Complaints</h2>
+      
+      <div id="loading-spinner" class="loading-spinner">
+        Loading complaints...
+      </div>
+      
+      <div id="no-complaints" class="no-complaints" style="display: none;">
+        No complaints found.
+      </div>
+
+      <div id="complaints-container">
+   
+      </div>
+
+      <button id="submit-status-btn" class="submit-btn">Submit Status</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = "login.html";
+      return;
+    }
+    
+   
+    document.getElementById('loading-spinner').style.display = 'block';
+    
+    
+    fetchComplaints();
+    
+    
+    document.getElementById('submit-status-btn').addEventListener('click', submitStatusUpdates);
+  });
+  
+
+  let complaintsData = [];
+  
+  function fetchComplaints() {
+    const token = localStorage.getItem('token');
+    
+    fetch('http://localhost:5000/warden/complaints', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to fetch complaints');
+      }
+      return response.json();
+    })
+    .then(data => {
+     
+      document.getElementById('loading-spinner').style.display = 'none';
+      
+      if (data.success && data.complaints && data.complaints.length > 0) {
+      
+        complaintsData = data.complaints;
+        
+       
+        displayComplaints(data.complaints);
+      } else {
+      
+        document.getElementById('no-complaints').style.display = 'block';
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching complaints:', error);
+      document.getElementById('loading-spinner').style.display = 'none';
+      document.getElementById('no-complaints').style.display = 'block';
+      document.getElementById('no-complaints').textContent = 'Error loading complaints. Please try again later.';
+    });
+  }
+  
+  function displayComplaints(complaints) {
+    const container = document.getElementById('complaints-container');
+    container.innerHTML = '';
+    
+    complaints.forEach(complaint => {
+      const complaintItem = document.createElement('div');
+      complaintItem.className = 'complaint-item';
+      complaintItem.dataset.id = complaint.Complaint_ID;
+      
+      const textDiv = document.createElement('div');
+      textDiv.className = 'complaint-text';
+      textDiv.innerHTML = `
+        <div><strong>${complaint.Type}</strong>: ${complaint.Description}</div>
+        <div class="student-info">Student: ${complaint.Student_Name || 'Unknown'} | Room: ${complaint.Room_No || 'N/A'}</div>
+      `;
+      
+      const selectEl = document.createElement('select');
+      selectEl.id = `status-${complaint.Complaint_ID}`;
+      
+      const statuses = ['Pending', 'In Process', 'Resolved'];
+      statuses.forEach(status => {
+        const option = document.createElement('option');
+        option.value = status;
+        option.textContent = status;
+        option.selected = status === complaint.Status;
+        selectEl.appendChild(option);
+      });
+      
+      complaintItem.appendChild(textDiv);
+      complaintItem.appendChild(selectEl);
+      container.appendChild(complaintItem);
+    });
+  }
+  
+  function submitStatusUpdates() {
+  const token = localStorage.getItem('token');
+  const updates = [];
+  
+  
+  complaintsData.forEach(complaint => {
+    const selectEl = document.getElementById(`status-${complaint.Complaint_ID}`);
+    const newStatus = selectEl.value;
+    
+    if (newStatus !== complaint.Status) {
+      updates.push({
+        complaintId: complaint.Complaint_ID,
+        status: newStatus
+      });
+    }
+  });
+  
+  if (updates.length === 0) {
+    alert('No status changes to submit.');
+    return;
+  }
+  
+  
+  const updatePromises = updates.map(update => {
+    return fetch(`http://localhost:5000/warden/complaint/${update.complaintId}`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ status: update.status })
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Failed to update complaint ${update.complaintId}`);
+      }
+      return response.json();
+    });
+  });
+  
+  Promise.all(updatePromises)
+    .then(results => {
+      alert('Complaint statuses updated successfully!');
+    
+      fetchComplaints();
+    })
+    .catch(error => {
+      console.error('Error updating complaint statuses:', error);
+      alert('Failed to update some complaint statuses. Please try again.');
+    });
+}
+</script>
+
+</body>
+</html>

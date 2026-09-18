@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Complaint Management - NMIMS Hostel</title>
+<link href="complaintstyles.css" rel="stylesheet"/>
+<script defer="" src="complaintscript.js"></script>
+</head>
+<body><div class="sticky-header">
+<div class="top-white-bar">
+<a href="../mainpage.html"><img alt="NMIMS Logo" class="logo" src="../Warden_admin/nmims_logo.png"/></a>
+<div class="nav-links">
+<a href="../contactus.html">Contact Us</a>
+<a href="../about.html">About</a>
+<div class="profile">
+<img alt="Profile" src="https://static.vecteezy.com/system/resources/previews/046/798/040/non_2x/red-user-account-profile-flat-icon-for-apps-and-websites-free-vector.jpg"/>
+<div class="dropdown">
+<a href="../login.html">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<div class="top-red-bar">
+<marquee>Welcome to NMIMS Hostel Management</marquee>
+</div>
+</div><div class="sidebar">
+<ul>
+<li><a href="../roombooking/roombooking.html">🏠 Room Booking</a></li>
+<li><a href="../nightoutpass/nightoutpass.html">🌙 Night Out Pass</a></li>
+<li><a href="complaint.html">🔧 Complaint Management</a></li>
+<li><a href="../mess/mess.html">🍽 Mess Options</a></li>
+</ul>
+</div>
+<!-- Top Navbar (Red & White) -->
+
+<!-- Sidebar -->
+
+<!-- Main Content -->
+<div class="main-content">
+<h2>Complaint Filing</h2>
+<div class="complaint-form">
+<label for="room-number">Room Number:</label>
+<input id="room-number" placeholder="Enter your room number" required="" type="text"/>
+<label for="complaint-type">Type of Complaint:</label>
+<select id="complaint-type">
+<option value="Electricity">Electricity</option>
+<option value="Plumbing">Plumbing</option>
+<option value="Air Conditioner">Air Conditioner</option>
+<option value="Furniture">Furniture</option>
+<option value="Others">Others</option>
+</select>
+<label for="complaint-description">Complaint Description:</label>
+<textarea id="complaint-description" placeholder="Describe your issue..." required="" rows="4"></textarea>
+<button class="btn" onclick="submitComplaint()">Submit Complaint</button>
+<div class="hidden" id="confirmation-message">Your complaint has been submitted to the warden for further approval.</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* Top Navbar */
+.top-navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+.red-bar {
+    background: #9C231B;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.white-bar {
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+.logo {
+    height: 40px;
+}
+.nav-options {
+    display: flex;
+    gap: 20px;
+}
+.nav-options a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+.profile {
+    position: relative;
+}
+.profile img {
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border: 1px solid gray;
+    padding: 5px;
+}
+.profile:hover .dropdown {
+    display: block;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 90px;
+    width: 200px;
+    height: 100vh;
+    background: #6F2925;
+    padding-top: 20px;
+    transition: left 0.5s ease-in-out;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar ul li {
+    padding: 15px;
+    text-align: center;
+}
+.sidebar ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    display: block;
+}
+.sidebar ul li:hover {
+    background: #9C231B;
+}
+
+
+/* Main Content Styling */
+.main-content {
+    margin-left: 250px;
+    padding: 120px 20px;
+}
+
+/* Complaint Form */
+.complaint-form {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: auto;
+}
+
+.complaint-form label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.complaint-form input, .complaint-form select, .complaint-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.complaint-form button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Confirmation Message */
+.hidden {
+    display: none;
+    text-align: center;
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* TEMPLATE STYLES */
+/* SAME CSS AS NIGHTOUT PAGE */
+    * {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .top-red-bar {
+      background-color: #9C231B;
+      color: white;
+      padding-top: 6px;
+      padding-bottom: 1px;
+      font-size: 14px;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .top-white-bar {
+      padding: 5px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+    }
+
+    .logo {
+      height: 50px;
+      margin-left: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1vw;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000000bb;
+      font-size: 16px;
+      padding: 4px 10px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -3px;
+      left: 50%;
+      background: linear-gradient(90deg, #ff5733, #ffbd69);
+      transition: width 0.4s ease, left 0.4s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff5733;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .profile {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .profile img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      padding: 10px;
+    }
+
+    .profile:hover .dropdown {
+      display: block;
+    }
+
+    .sidebar {
+      width: 220px;
+      position: fixed;
+      top: 95px;
+      left: 0;
+      background-color: #6F2925;
+      height: calc(100vh - 90px);
+      border-top-right-radius: 40px;
+      border-bottom-right-radius: 40px;
+      padding-top: 20px;
+      z-index: 10000;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      width: 80%;
+      margin: 0 auto;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 14px;
+      color: #ffffffbb;
+      text-decoration: none;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      transition: all 0.4s ease;
+    }
+
+    .sidebar ul li a:hover {
+      color: #6F2925;
+      background: linear-gradient(90deg, #ffffff, #ffbd69);
+      border: 2px solid #ffffff;
+      transform: scale(1.05);
+    }
+
+    .main-content {
+      margin-left: 240px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #9C231B;
+    }

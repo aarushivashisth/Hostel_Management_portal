@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Night Out Approval | NMIMS Hostel Management</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f6f6f9;
+    }
+
+    .navbar {
+      background-color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar h2 {
+      margin: 0;
+    }
+
+    .navbar .links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar .links a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+    }
+
+    .marquee-container {
+      background-color: #a62826;
+      color: white;
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+      height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 15s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #661010;
+      color: white;
+      height: 100vh;
+      padding-top: 20px;
+    }
+
+    .sidebar button {
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      padding: 15px;
+      background-color: #802222;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar button:hover {
+      background-color: #a83a3a;
+    }
+
+    .main {
+      flex-grow: 1;
+      padding: 40px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #a62826;
+      color: white;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .approve {
+      background-color: #28a745;
+    }
+
+    .reject {
+      background-color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div>
+      <a href="warden_dashboard.html">
+        <img src="nmims_logo.png" alt="NMIMS" style="height: 45px;">
+      </a>
+    </div>
+    <div class="links">
+      <a href="../contactus.html">Contact Us</a>
+      <a href="../about.html">About</a>
+      <a href="../login.html">Profile</a>
+    </div>
+  </div>
+
+  <!-- Marquee (Same as Warden Dashboard) -->
+  <div class="marquee-container">
+    <div class="marquee-text">
+      Welcome to NMIMS Hostel Management Portal
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <button onclick="location.href='warden_dashboard.html'">🏠 Dashboard</button>
+      <button onclick="location.href='complaints.html'">🔧 Complaint Management</button>
+      <button onclick="location.href='nightout.html'">🌙 Night Out Approval</button>
+    </div>
+
+    <div class="main">
+      <div class="card">
+        <h2>Night Out Requests</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Room No.</th>
+              <th>Place</th>
+              <th>From Date</th>
+              <th>To Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestTable">
+            <tr>
+              <td>Garima Kalra</td>
+              <td>B-304</td>
+              <td>Family visit</td>
+              <td>2025-04-12</td>
+              <td>2025-04-14</td>
+              <td>
+                <button class="btn approve" onclick="handleAction(this, 'Approved')">Approve</button>
+                <button class="btn reject" onclick="handleAction(this, 'Rejected')">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Aarushi Vashisth</td>
+              <td>A-102</td>
+              <td>Medical Appointment</td>
+              <td>2025-04-13</td>
+              <td>2025-04-13</td>
+              <td>
+                <button class="btn approve" onclick="handleAction(this, 'Approved')">Approve</button>
+                <button class="btn reject" onclick="handleAction(this, 'Rejected')">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function handleAction(button, status) {
+      const row = button.closest("tr");
+      const actionCell = row.querySelector("td:last-child");
+      actionCell.innerHTML = `<span style="color: ${status === 'Approved' ? 'green' : 'red'}; font-weight: bold;">${status}</span>`;
+    }
+  </script>
+  <script src="nightout-warden.js"></script>
+</body>
+</html>

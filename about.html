@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - NMIMS Hostel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    .main-content {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #9C231B;
+      margin-bottom: 30px;
+    }
+
+    .about-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-intro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .about-image {
+      flex: 1;
+      min-width: 300px;
+      height: 250px;
+      border-radius: 12px;
+      background-image: url('./home_page/nmims_photo.jpg'); /* Add your image filename here */
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text h3 {
+      color: #9C231B;
+      margin-bottom: 10px;
+    }
+
+    .facility-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .facility-card {
+      background: #fdfdfd;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .facility-card h4 {
+      color: #9C231B;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .facility-card p {
+      font-size: 0.95em;
+      color: #333;
+    }
+
+    @media screen and (max-width: 768px) {
+      .about-intro {
+        flex-direction: column;
+      }
+
+      .about-image {
+        width: 100%;
+        height: 200px;
+      }
+    }
+
+    /* Header styles (unchanged) */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .top-white-bar {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .top-white-bar .logo {
+      height: 40px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .profile img {
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    .top-red-bar {
+      background: #9C231B;
+      color: white;
+      text-align: center;
+      padding: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sticky-header">
+    <div class="top-white-bar">
+      <a href="mainpage.html"><img src="./Warden_admin/nmims_logo.png" alt="NMIMS Logo" class="logo"></a>
+      <div class="nav-links">
+        <a href="contactus.html">Contact Us</a>
+        <a href="about.html">About</a>
+        <div class="profile">
+          <img src="https://static.vecteezy.com/system/resources/previews/046/798/040/non_2x/red-user-account-profile-flat-icon-for-apps-and-websites-free-vector.jpg" alt="Profile">
+          <div class="dropdown">
+            <a href="./login.html">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="top-red-bar">
+      <marquee>Welcome to NMIMS Hostel Management</marquee>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <h2>About NMIMS Hostel</h2>
+
+    <div class="about-section">
+      <div class="about-intro">
+        <div class="about-image"></div>
+        <div class="about-text">
+          <h3>Welcome to Our Campus Accommodation</h3>
+          <p>The NMIMS Chandigarh hostel is a safe, modern, and student-friendly residential facility. Designed with a focus on both comfort and community, it provides an environment where students can thrive academically and socially. With tech-enabled rooms, common spaces, and 24x7 security, students can enjoy a seamless and enriching hostel experience.</p>
+        </div>
+      </div>
+
+      <h3 style="color: #9C231B; margin-top: 20px;">Facilities & Amenities</h3>
+      <div class="facility-cards">
+
+        <div class="facility-card">
+          <h4>Comfortable Rooms</h4>
+          <p>2-sharing accommodation with attached/common bathrooms. Air-conditioned rooms designed for convenience and comfort.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Nutritious Meals</h4>
+          <p>Healthy, hygienic, and delicious food served daily. Includes breakfast, evening snacks, and dinner.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Wi-Fi Enabled</h4>
+          <p>24x7 high-speed Wi-Fi for seamless online learning and entertainment.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Common Amenities</h4>
+          <p>Refrigerator, TV lounge, common washing machines, and hot water available.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Security & Support</h4>
+          <p>Round-the-clock security, ragging-free and drug-free environment, professional housekeeping services.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Transportation</h4>
+          <p>Campus transportation services available to ensure timely and safe commuting.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Medical & Emergency</h4>
+          <p>On-demand emergency medical assistance with local tie-ups for health services.</p>
+        </div>
+
+        <div class="facility-card">
+          <h4>Communication & Events</h4>
+          <p>Regular communication with parents, cultural activities, and student engagement events organized regularly.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

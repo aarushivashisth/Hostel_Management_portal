@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NMIMS Hostel</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+    
+    <div class="top-navbar">
+        <div class="top-white-bar">
+            <a href="../mainpage.html"><img src="https://www.nmims.edu/images/nmims-university-logo.png" alt="NMIMS Logo" class="logo"></a>
+            <div class="nav-links">
+                <a href="contactus.html">Contact Us</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+        <div class="top-red-bar">
+            <marquee>Welcome to NMIMS Hostel Management</marquee>
+        </div>
+    </div>
+
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Welcome Back!</h2>
+            <p>Please log in to continue</p>
+
+            
+            <div class="login-type-selector">
+                <button type="button" class="login-type-btn active" id="student-btn">Student</button>
+                <button type="button" class="login-type-btn" id="warden-btn">Warden</button>
+            </div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="user-id" name="user-id">
+                    <label for="user-id" id="id-label">Student ID</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" name="password" autocomplete="off">
+                    <label for="password">Password</label>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+
+                <div class="bottom-text">
+                    <p>Forgot Password? <a href="./changepassword/change-pass.html">Reset here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const token = localStorage.getItem("token");
+        const role = localStorage.getItem("role");
+    
+        if (location.protocol !== "file:" && token && role) {
+            switch (role) {
+                case "student":
+                    window.location.href = "mainpage.html";
+                    break;
+                case "warden":
+                    window.location.href = "./Warden_admin/warden_dashboard.html";
+                    break;
+                case "hospitality":
+                    window.location.href = "hospitality-dashboard.html";
+                    break;
+                default:
+                    alert("Unknown role. Contact admin.");
+            }
+        }
+    
+        let userType = "student";
+    
+        
+        const studentBtn = document.getElementById("student-btn");
+        const wardenBtn = document.getElementById("warden-btn");
+        const idLabel = document.getElementById("id-label");
+    
+        studentBtn.addEventListener("click", () => {
+            userType = "student";
+            studentBtn.classList.add("active");
+            wardenBtn.classList.remove("active");
+            idLabel.textContent = "Student ID";
+        });
+    
+        wardenBtn.addEventListener("click", () => {
+            userType = "warden";
+            wardenBtn.classList.add("active");
+            studentBtn.classList.remove("active");
+            idLabel.textContent = "Warden ID";
+        });
+    
+       
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+    
+            const userId = document.getElementById("user-id").value.trim();
+            const password = document.getElementById("password").value.trim();
+    
+            if (!userId || !password) {
+                alert("Please fill in both fields.");
+                return;
+            }
+    
+            const loginBtn = document.querySelector(".btn");
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Logging in...";
+    
+            try {
+                const endpoint = userType === "student"
+                    ? "http://localhost:5000/student-login"
+                    : "http://localhost:5000/warden-login";
+    
+                const response = await fetch(endpoint, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        [userType === "student" ? "Student_ID" : "Warden_ID"]: userId,
+                        password: password
+                    })
+                });
+    
+                const data = await response.json();
+    
+                if (!response.ok) throw new Error(data.message || "Login failed");
+    
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("role", userType);
+                localStorage.setItem(userType === "student" ? "studentID" : "wardenID", userId);
+    
+                window.location.href = userType === "student" ? "mainpage.html" : "./Warden_admin/warden_dashboard.html";
+    
+            } catch (err) {
+                console.error("Login error:", err);
+                alert(err.message || "Something went wrong. Please try again.");
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = "Login";
+            }
+        });
+    </script>
+</body>
+</html>

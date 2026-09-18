@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Out Pass - NMIMS Hostel</title>
+    <link rel="stylesheet" href="nightoutstyles.css">
+    <link rel="stylesheet" href="../global.css">
+    <script defer src="nightoutscript.js"></script>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+
+    <!-- Top White Navbar -->
+    <div class="sticky-header">
+        <!-- Top White Navbar -->
+        <div class="top-white-bar">
+            <a href="../mainpage.html"><img src="https://www.nmims.edu/images/nmims-university-logo.png" alt="NMIMS Logo"
+                    class="logo"></a>
+            <div class="nav-links">
+                <a href="../contactus.html">Contact Us</a>
+                <a href="../about.html">About</a>
+                <div class="profile">
+                    <img src="https://static.vecteezy.com/system/resources/previews/046/798/040/non_2x/red-user-account-profile-flat-icon-for-apps-and-websites-free-vector.jpg" alt="Profile Picture">
+                    <div class="dropdown">
+                        <a href="../login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Red Navbar -->
+        <div class="top-red-bar">
+            <marquee>Welcome to NMIMS Hostel Management</marquee>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="../roombooking/roombooking.html">🏠 Room Booking</a></li>
+            <li><a href="./nightoutpass.html">🌙 Night Out Pass</a></li>
+            <li><a href="../complaint/complaint.html">🔧 Complaint Management</a></li>
+            <li><a href="../mess/mess.html">🍽 Mess Options</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content - Night Out Pass Form -->
+    <div class="main-content">
+        <h2>Night Out Pass Request</h2>
+        <form id="nightOutForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" >
+
+            <label for="roll">Roll No:</label>
+            <input type="text" id="roll" >
+
+            <label for="room">Room No:</label>
+            <input type="text" id="room" >
+
+            <label for="parentContact">Parent's Contact:</label>
+            <input type="text" id="parentContact" >
+
+            <label for="address">Address:</label>
+            <input type="text" id="address" >
+
+            <label for="goingDate">Going Date:</label>
+            <input type="date" id="goingDate" >
+
+            <label for="goingTime">Going Time:</label>
+            <input type="time" id="goingTime" >
+
+            <label for="returnDate">Return Date:</label>
+            <input type="date" id="returnDate" >
+
+            <label for="returnTime">Return Time:</label>
+            <input type="time" id="returnTime" >
+
+            <label for="vehicle">Vehicle Info (Regd/Not Req):</label>
+            <input type="text" id="vehicle">
+
+            <label for="screenshot">Upload Screenshot of Parent's Email:</label>
+            <input type="file" id="screenshot" accept="image/*" >
+
+            <button type="submit">Submit Request</button>
+        </form>
+
+        <div id="notification" class="hidden">Your request has been sent to the warden for approval.</div>
+    </div>
+
+</body>
+
+</html>

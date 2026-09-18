@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hostel Management Portal</title>
+<link href="mainpage.css" rel="stylesheet"/>
+<link href="./global.css" rel="stylesheet"/>
+<style>
+  /* Additional styles for notices */
+  .latest-notices-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+  }
+  
+  .latest-notices {
+    background: white;
+    width: 80%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .latest-notices h4 {
+    text-align: center;
+    color: #9C231B;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+  
+  .latest-notices ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .latest-notices ul li {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+  }
+  
+  .latest-notices ul li:last-child {
+    border-bottom: none;
+  }
+  
+  .latest-notices .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #9C231B;
+    background: none;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div class="sticky-header">
+<div class="top-white-bar">
+<a href="../mainpage.html"><img alt="NMIMS Logo" class="logo" src="./Warden_admin/nmims_logo.png"/></a>
+<div class="nav-links">
+<a href="contactus.html">Contact Us</a>
+<a href="about.html">About</a>
+<div class="profile">
+<img alt="Profile" src="https://static.vecteezy.com/system/resources/previews/046/798/040/non_2x/red-user-account-profile-flat-icon-for-apps-and-websites-free-vector.jpg"/>
+<div class="dropdown">
+<a href="login.html">Logout</a>
+</div>
+</div>
+</div>
+</div>
+<div class="top-red-bar">
+<marquee>Welcome to NMIMS Hostel Management</marquee>
+</div>
+</div>
+
+<div class="sidebar">
+<ul>
+<li><a href="./roombooking/roombooking.html">🏠 Room Booking</a></li>
+<li><a href="./nightoutpass/nightoutpass.html">🌙 Night Out Pass</a></li>
+<li><a href="./complaint/complaint.html">🔧 Complaint Management</a></li>
+<li><a href="./mess/mess.html">🍽 Mess Options</a></li>
+</ul>
+</div>
+
+<div class="main-content">
+<div class="student-info center-box">
+<h2 id="student-name">Loading...</h2>
+<p>Loading course details...</p>
+</div>
+
+<div class="complaint-status center-box">
+<h3>Complaint Status</h3>
+<p>No pending complaints</p>
+<button class="btn" onclick="fileComplaint()">File Complaint</button>
+</div>
+
+<div class="notice-board center-box">
+  <h3>Notice Board</h3>
+  <p>Stay updated with important hostel announcements</p>
+  <button class="btn" id="view-notices-btn">View Updates</button>
+</div>
+
+<div class="latest-notices-container" style="display: none;">
+  <div class="latest-notices">
+    <span class="close-btn">&times;</span>
+    <h4>Latest Notices</h4>
+    <ul>
+    
+      <li>Loading notices...</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+<script src="script123.js"></script>
+</body>
+</html>

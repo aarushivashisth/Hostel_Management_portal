@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Change Password</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #9C231B;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #6F2925;
+    }
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Change Password</h2>
+    <input type="password" id="oldPassword" placeholder="Current Password" required>
+    <input type="password" id="newPassword" placeholder="New Password" required>
+    <button onclick="changePassword()">Update Password</button>
+    <div class="message" id="messageBox"></div>
+  </div>
+
+  <script>
+    function changePassword() {
+      const studentId = sessionStorage.getItem('studentId');
+      const oldPassword = document.getElementById('oldPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const messageBox = document.getElementById('messageBox');
+  
+      if (!oldPassword || !newPassword) {
+        messageBox.innerText = "Please fill all fields!";
+        messageBox.style.color = "red";
+        return;
+      }
+  
+      fetch('http://localhost:5000/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ studentId, oldPassword, newPassword })
+      })
+      .then(response => response.text())
+      .then(data => {
+        messageBox.innerText = data;
+        messageBox.style.color = (data === "Password changed successfully") ? "green" : "red";
+  
+        if (data === "Password changed successfully") {
+          setTimeout(() => {
+            sessionStorage.clear();      // Log out
+            localStorage.clear();        // Optional cleanup
+            window.location.href = "login.html"; // Redirect to login
+          }, 2000);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        messageBox.innerText = "Something went wrong!";
+        messageBox.style.color = "red";
+      });
+    }
+  </script>
+    
+
+</body>
+</html>

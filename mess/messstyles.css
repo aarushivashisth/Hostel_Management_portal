@@ -1,0 +1,237 @@
+/* General Styling */
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background-color: #F5F5F5;
+  }
+  
+  /* Top Header */
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+  }
+  
+  .top-white-bar {
+    padding: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+  }
+  
+  .logo {
+    height: 50px;
+    margin-left: 10px;
+  }
+  
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    margin-right: 20px;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: #000000bb;
+    font-size: 16px;
+    padding: 4px 10px;
+    font-weight: 500;
+    position: relative;
+  }
+  
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -3px;
+    left: 50%;
+    background: linear-gradient(90deg, #ff5733, #ffbd69);
+    transition: width 0.4s ease, left 0.4s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ff5733;
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+  }
+  
+  .top-red-bar {
+    background-color: #9C231B;
+    color: white;
+    padding-top: 6px;
+    padding-bottom: 1px;
+    font-size: 14px;
+    width: 100%;
+  }
+  
+  .profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .profile img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  .dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+  }
+  
+  .profile:hover .dropdown {
+    display: block;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    position: fixed;
+    top: 95px;
+    left: 0;
+    background-color: #6F2925;
+    height: calc(100vh - 95px);
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+    padding-top: 20px;
+    z-index: 100;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .sidebar ul li {
+    padding: 15px;
+  }
+  
+  .sidebar ul li a {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #ffffffbb;
+    text-decoration: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    transition: all 0.4s ease;
+  }
+  
+  .sidebar ul li a:hover {
+    color: #6F2925;
+    background: linear-gradient(90deg, #ffffff, #ffbd69);
+    border: 2px solid #ffffff;
+    transform: scale(1.05);
+  }
+  
+  /* Main Content */
+  .main-content {
+    margin-left: 240px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  
+  h2 {
+    color: #9C231B;
+    margin-bottom: 20px;
+  }
+  
+  /* Weekly Menu Section */
+  .menu-section {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+  
+  .menu-section h3 {
+    color: #6F2925;
+    margin-bottom: 10px;
+  }
+  
+  #downloadMenu {
+    background-color: #9C231B;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+  }
+  
+  #downloadMenu:hover {
+    background-color: #6F2925;
+  }
+  
+  /* Special Orders Section */
+  .special-orders {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .special-orders h3 {
+    color: #6F2925;
+    margin-bottom: 15px;
+  }
+  
+  /* Form Styling */
+  .special-orders form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .special-orders label {
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  
+  .special-orders input, 
+  .special-orders select {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .special-orders button {
+    background-color: #9C231B;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+  }
+  
+  .special-orders button:hover {
+    background-color: #6F2925;
+  }

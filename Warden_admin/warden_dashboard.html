@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Warden Dashboard | NMIMS Hostel Management</title>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f6f6fb;
+    }
+
+    header {
+      background-color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      text-decoration: none;
+      color: black;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: 20px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .marquee-bar {
+      background-color: #aa1e1e;
+      color: white;
+      text-align: center;
+      padding: 5px;
+      font-weight: 600;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #661212;
+      color: white;
+      height: 100vh;
+      padding-top: 20px;
+    }
+
+    .sidebar button {
+      width: 90%;
+      margin: 15px;
+      padding: 15px;
+      background-color: #aa1e1e;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar button:hover {
+      background-color: #cc2b2b;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 30px;
+    }
+
+    .notice-board {
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      max-width: 80%;
+      margin: 0 auto;
+    }
+
+    .notice-board h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      resize: none;
+    }
+
+    #postBtn {
+      display: block;
+      margin: 20px auto 0;
+      background: linear-gradient(to right, #aa1e1e, #cc2b2b);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .posted-notices {
+      margin-top: 30px;
+    }
+
+    .notice {
+      background-color: #fff7f7;
+      padding: 15px;
+      border-left: 5px solid #aa1e1e;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="warden_dashboard.html" class="logo">
+    <img src="nmims_logo.png" alt="NMIMS Logo" />
+    
+  </a>
+  <nav>
+    <a href="../contactus.html">Contact Us</a>
+    <a href="../about.html">About</a>
+    <a href="../login.html" id="logoutLink">Logout</a>
+  </nav>
+</header>
+
+<div class="marquee-bar">
+  <marquee>Welcome to NMIMS Hostel Management</marquee>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="location.href='complaints.html'">📋 complaints</button>
+    <button onclick="location.href='nightout.html'">🌙 Night Out Approval</button>
+  </div>
+
+  <div class="main-content">
+    <div class="notice-board">
+      <h2>Notice Board</h2>
+      <input type="text" id="noticeTitle" placeholder="Notice Title..." style="width: 100%; padding: 15px; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; margin-bottom: 10px;">
+      <textarea id="noticeInput" placeholder="Write new notice here..."></textarea>
+      <button id="postBtn">Post Notice</button>
+  
+      <div class="posted-notices" id="noticeList"></div>
+  </div>
+  </div>
+</div>
+
+<!-- Inline notice board script (can be moved to warden_dashboard.js later) -->
+<script>
+  // Basic auth check
+  const token = localStorage.getItem("token");
+  const wardenID = localStorage.getItem("wardenID");
+  const role = localStorage.getItem("role");
+  
+  console.log("Auth check:", { token, wardenID, role });
+  
+  // Redirect if not logged in as warden
+  if (!token || !wardenID || role !== 'warden') {
+      console.log("Authentication failed, redirecting to login");
+      window.location.href = "./login.html";
+  }
+
+  // Set up logout functionality  
+  const logoutLink = document.getElementById('logoutLink');
+  if (logoutLink) {
+      logoutLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('token');
+          localStorage.removeItem('wardenID');
+          localStorage.removeItem('role');
+          console.log("Logged out");
+          window.location.href = "./login.html";
+      });
+  }
+  
+  // Add warden ID display to header
+  const headerElement = document.querySelector('.logo');
+  if (headerElement && wardenID) {
+      const wardenLabel = document.createElement('span');
+      wardenLabel.style.marginLeft = '15px';
+      wardenLabel.style.fontSize = '0.8em';
+      wardenLabel.style.color = '#661212';
+      wardenLabel.textContent = `(Warden ID: ${wardenID})`;
+      headerElement.appendChild(wardenLabel);
+  }
+
+  // Notice board functionality
+  const postBtn = document.getElementById("postBtn");
+  const noticeInput = document.getElementById("noticeInput");
+  const noticeList = document.getElementById("noticeList");
+
+  if (postBtn && noticeInput && noticeList) {
+    // Add sample notice
+    const sampleNotice = document.createElement('div');
+    sampleNotice.className = 'notice';
+    sampleNotice.textContent = 'Welcome to the Warden Dashboard! You can post important announcements here.';
+    noticeList.appendChild(sampleNotice);
+    
+    postBtn.addEventListener("click", () => {
+      const text = noticeInput.value.trim();
+      if (text) {
+        const div = document.createElement("div");
+        div.className = "notice";
+        div.textContent = text;
+        
+        // Add timestamp
+        const timestamp = document.createElement("small");
+        timestamp.style.display = "block";
+        timestamp.style.marginTop = "5px";
+        timestamp.style.color = "#888";
+        timestamp.textContent = new Date().toLocaleString();
+        div.appendChild(timestamp);
+        
+        noticeList.prepend(div);
+        noticeInput.value = "";
+      }
+    });
+  }
+</script>
+
+<!-- External script (uncomment once fixed) -->
+<!-- <script src="./warden_dashboard.js"></script> -->
+
+</body>
+</html>

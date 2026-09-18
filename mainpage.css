@@ -1,0 +1,332 @@
+/* General Styling */
+body {
+  background-color: #f4f4f9;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Main Content - Clean Layout */
+.main-content {
+  margin-left: 260px;  /* Adjusted for sidebar */
+  margin-top: 100px;  /* Push content below the navbar */
+  padding: 40px;
+  background: #f4f4f9; /* Soft white background */
+  min-height: 100vh;
+}
+
+/* Common styles for center boxes */
+.center-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 20px;
+}
+
+/* Profile Section */
+.student-info {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Profile Picture */
+.student-info::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: url('https://static.vecteezy.com/system/resources/previews/046/798/040/non_2x/red-user-account-profile-flat-icon-for-apps-and-websites-free-vector.jpg') center/cover no-repeat;
+  border-radius: 50%;
+  border: 4px solid white;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Name & Course Styling */
+.student-info h2 {
+  margin-top: 60px;
+  font-size: 24px;
+  color: #333;
+}
+
+.student-info p {
+  color: #555;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* Cards for Complaint Status & Notice Board */
+.complaint-status, .notice-board {
+  background: white;
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Cards */
+.student-info:hover, .complaint-status:hover, .notice-board:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styling - Gradient & Interactive */
+.btn {
+  background: linear-gradient(45deg, #9C231B, #D6453E);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 30px;
+  margin-top: 15px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+/* Button Hover Effect */
+.btn:hover {
+  background: linear-gradient(45deg, #D6453E, #9C231B);
+  transform: translateY(-3px);
+}
+
+/* Button Active Effect */
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* TEMPLATE STYLES */
+* {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.top-red-bar {
+  background-color: #9C231B;
+  color: white;
+  padding-top: 6px;
+  padding-bottom: 1px;
+  font-size: 14px;
+  width: 100%;
+  z-index: 1000;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.top-white-bar {
+  padding: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.logo {
+  height: 50px;
+  margin-left: 10px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000000bb;
+  font-size: 16px;
+  padding: 4px 10px;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -3px;
+  left: 50%;
+  background: linear-gradient(90deg, #ff5733, #ffbd69);
+  transition: width 0.4s ease, left 0.4s ease;
+}
+
+.nav-links a:hover {
+  color: #ff5733;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+}
+
+.profile:hover .dropdown {
+  display: block;
+}
+
+.sidebar {
+  width: 220px;
+  position: fixed;
+  top: 95px;
+  left: 0;
+  background-color: #6F2925;
+  height: calc(100vh - 90px);
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  padding-top: 20px;
+  z-index: 10000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 15px;
+}
+
+.sidebar ul li a {
+  display: block;
+  width: 80%;
+  margin: 0 auto;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #ffffffbb;
+  text-decoration: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  transition: all 0.4s ease;
+}
+
+.sidebar ul li a:hover {
+  color: #6F2925;
+  background: linear-gradient(90deg, #ffffff, #ffbd69);
+  border: 2px solid #ffffff;
+  transform: scale(1.05);
+}
+
+/* Notice Board Popup */
+.latest-notices-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+}
+
+.latest-notices {
+  background: white;
+  width: 80%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 15px;
+  padding: 25px;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.latest-notices h4 {
+  text-align: center;
+  color: #9C231B;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.latest-notices ul {
+  list-style: none;
+  padding: 0;
+}
+
+.latest-notices ul li {
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  text-align: left;
+}
+
+.latest-notices ul li:last-child {
+  border-bottom: none;
+}
+
+.latest-notices ul li strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 18px;
+  color: #333;
+}
+
+.latest-notices ul li p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.latest-notices .close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #9C231B;
+  background: none;
+  border: none;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.latest-notices-container {
+  animation: fadeIn 0.3s forwards;
+}
